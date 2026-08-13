@@ -8,103 +8,160 @@
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "webhook_trigger",
+      "id": "50a52cc3-c8fa-400f-88a9-1267321fdfc6",
       "name": "Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [240, 540]
+      "position": [
+        -480,
+        480
+      ],
+      "webhookId": "96dfa407-2ccc-422e-bda4-26925864f950"
     },
     {
       "parameters": {
-        "mode": "rules",
         "rules": {
           "values": [
             {
               "conditions": {
-                "combinator": "and",
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
                 "conditions": [
                   {
                     "id": "c1",
                     "leftValue": "={{$json.body.action}}",
                     "rightValue": "check_availability",
-                    "operator": { "type": "string", "operation": "equals" }
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
               "renameOutput": true,
               "outputKey": "check_availability"
             },
             {
               "conditions": {
-                "combinator": "and",
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
                 "conditions": [
                   {
                     "id": "c2",
                     "leftValue": "={{$json.body.action}}",
                     "rightValue": "book_appointment",
-                    "operator": { "type": "string", "operation": "equals" }
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
               "renameOutput": true,
               "outputKey": "book_appointment"
             },
             {
               "conditions": {
-                "combinator": "and",
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
                 "conditions": [
                   {
                     "id": "c3",
                     "leftValue": "={{$json.body.action}}",
                     "rightValue": "cancel_appointment",
-                    "operator": { "type": "string", "operation": "equals" }
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
               "renameOutput": true,
               "outputKey": "cancel_appointment"
             },
             {
               "conditions": {
-                "combinator": "and",
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
                 "conditions": [
                   {
                     "id": "c4",
                     "leftValue": "={{$json.body.action}}",
                     "rightValue": "reschedule_appointment",
-                    "operator": { "type": "string", "operation": "equals" }
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
               "renameOutput": true,
               "outputKey": "reschedule_appointment"
             },
             {
               "conditions": {
-                "combinator": "and",
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
                 "conditions": [
                   {
                     "id": "c5",
                     "leftValue": "={{$json.body.action}}",
                     "rightValue": "get_faq_answer",
-                    "operator": { "type": "string", "operation": "equals" }
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
               "renameOutput": true,
               "outputKey": "get_faq_answer"
             },
             {
               "conditions": {
-                "combinator": "and",
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
                 "conditions": [
                   {
                     "id": "c6",
                     "leftValue": "={{$json.body.action}}",
                     "rightValue": "call_ended",
-                    "operator": { "type": "string", "operation": "equals" }
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
               "renameOutput": true,
               "outputKey": "call_ended"
@@ -113,72 +170,116 @@
         },
         "options": {}
       },
-      "id": "route_action",
+      "id": "4e1f9868-eb12-4a5f-8355-1deadb206388",
       "name": "Route by Action",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3,
-      "position": [480, 540]
+      "position": [
+        -240,
+        480
+      ]
     },
-
     {
       "parameters": {
         "operation": "getAll",
-        "calendar": { "__rl": true, "mode": "list", "value": "primary" },
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "primary"
+        },
         "options": {
           "timeMin": "={{$json.body.date_from}}",
           "timeMax": "={{$json.body.date_to}}"
         }
       },
-      "id": "get_calendar_events",
+      "id": "6493d822-a281-4a00-9518-52321e3d2cba",
       "name": "Get Calendar Events",
       "type": "n8n-nodes-base.googleCalendar",
       "typeVersion": 1.2,
-      "position": [720, 60]
+      "position": [
+        0,
+        0
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "iFxjFctuEVqwPCCl",
+          "name": "Google Calendar account"
+        }
+      }
     },
     {
       "parameters": {
-        "jsCode": "// Input: array of busy calendar events for the requested window\n// Output: a simple list of free 30-min slots between business hours\nconst events = items.map(i => i.json);\nconst requestedDate = $('Route by Action').first().json.body.date_from;\n\n// Placeholder slot logic \u2014 replace with real business-hours slot generation\nconst businessHours = { start: 10, end: 18 }; // 10am - 6pm\nconst busyRanges = events.map(e => ({\n  start: new Date(e.start.dateTime || e.start.date),\n  end: new Date(e.end.dateTime || e.end.date)\n}));\n\nconst freeSlots = [];\nfor (let hour = businessHours.start; hour < businessHours.end; hour++) {\n  const slotStart = new Date(requestedDate);\n  slotStart.setHours(hour, 0, 0, 0);\n  const slotEnd = new Date(slotStart);\n  slotEnd.setMinutes(30);\n\n  const overlaps = busyRanges.some(r => slotStart < r.end && slotEnd > r.start);\n  if (!overlaps) {\n    freeSlots.push(slotStart.toISOString());\n  }\n}\n\nreturn [{ json: { available_slots: freeSlots } }];"
+        "jsCode": "// Input: array of busy calendar events for the requested window\n// Output: a simple list of free 30-min slots between business hours\nconst events = items\n  .map(i => i.json)\n  .filter(e => e && e.start && e.end); // skip malformed/placeholder items\n\nconst requestedDate = $('Route by Action').first().json.body.date_from;\n\nconst businessHours = { start: 10, end: 18 }; // 10am - 6pm\nconst busyRanges = events.map(e => ({\n  start: new Date(e.start.dateTime || e.start.date),\n  end: new Date(e.end.dateTime || e.end.date)\n}));\n\nconst freeSlots = [];\nfor (let hour = businessHours.start; hour < businessHours.end; hour++) {\n  const slotStart = new Date(requestedDate);\n  slotStart.setHours(hour, 0, 0, 0);\n  const slotEnd = new Date(slotStart);\n  slotEnd.setMinutes(30);\n\n  const overlaps = busyRanges.some(r => slotStart < r.end && slotEnd > r.start);\n  if (!overlaps) {\n    freeSlots.push(slotStart.toISOString());\n  }\n}\n\nreturn [{ json: { available_slots: freeSlots, events_found: events.length } }];"
       },
-      "id": "compute_free_slots",
+      "id": "13bb3986-6e2e-4fd0-89cc-bfc993921f8d",
       "name": "Compute Free Slots",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [920, 60]
+      "position": [
+        208,
+        0
+      ]
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"available_slots\": $json.available_slots } }}"
+        "responseBody": "={{ { \"available_slots\": $json.available_slots } }}",
+        "options": {}
       },
-      "id": "respond_availability",
+      "id": "abcd7cea-f74f-43d5-ad05-24dfddf084d2",
       "name": "Respond - Availability",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [1120, 60]
+      "position": [
+        400,
+        0
+      ]
     },
-
     {
       "parameters": {
-        "operation": "create",
-        "calendar": { "__rl": true, "mode": "list", "value": "primary" },
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "primary"
+        },
         "start": "={{$json.body.datetime}}",
         "end": "={{$json.body.datetime_end}}",
         "additionalFields": {
-          "summary": "={{$json.body.service}} \u2014 {{$json.body.customer_name}}",
-          "description": "Booked via AI voice receptionist. Phone: {{$json.body.phone}}"
+          "description": "=Booked via AI voice receptionist. Phone: {{$json.body.phone}}",
+          "summary": "={{$json.body.service}} — {{$json.body.customer_name}}"
         }
       },
-      "id": "create_calendar_event",
+      "id": "808b3a9b-354d-494a-b029-df5fc78b926c",
       "name": "Create Calendar Event",
       "type": "n8n-nodes-base.googleCalendar",
       "typeVersion": 1.2,
-      "position": [720, 240]
+      "position": [
+        0,
+        192
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "iFxjFctuEVqwPCCl",
+          "name": "Google Calendar account"
+        }
+      }
     },
     {
       "parameters": {
-        "operation": "append",
-        "documentId": { "__rl": true, "mode": "list", "value": "REPLACE_WITH_SHEET_ID" },
-        "sheetName": { "__rl": true, "mode": "list", "value": "Bookings" },
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1PPQ1odX2VgvW0WNBMZ0zuGseCERgpnv167MAjNLnXMA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "page1",
+          "mode": "name"
+        },
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
@@ -188,184 +289,654 @@
             "datetime": "={{$('Route by Action').first().json.body.datetime}}",
             "status": "confirmed",
             "event_id": "={{$json.id}}"
-          }
-        }
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "datetime",
+              "displayName": "datetime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "kind",
+              "displayName": "kind",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "etag",
+              "displayName": "etag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "htmlLink",
+              "displayName": "htmlLink",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created",
+              "displayName": "created",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated",
+              "displayName": "updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "creator",
+              "displayName": "creator",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "organizer",
+              "displayName": "organizer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "start",
+              "displayName": "start",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "end",
+              "displayName": "end",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "iCalUID",
+              "displayName": "iCalUID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sequence",
+              "displayName": "sequence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reminders",
+              "displayName": "reminders",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "eventType",
+              "displayName": "eventType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
       },
-      "id": "log_booking_to_sheet",
+      "id": "d2cf5d05-0fb3-4ff1-b47b-34bdabb5f21e",
       "name": "Log Booking to Sheet",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [920, 240]
+      "position": [
+        208,
+        192
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "FxyM9wDdowuRmuq0",
+          "name": "Google Sheets account 2"
+        }
+      }
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"confirmed\", \"datetime\": $('Route by Action').first().json.body.datetime } }}"
+        "responseBody": "={{ { \"status\": \"confirmed\", \"datetime\": $('Route by Action').first().json.body.datetime } }}",
+        "options": {}
       },
-      "id": "respond_booking",
+      "id": "f2d95ee1-d201-45db-b735-72b8c7fb9c70",
       "name": "Respond - Booking",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [1120, 240]
+      "position": [
+        400,
+        192
+      ]
     },
-
     {
       "parameters": {
-        "operation": "lookup",
-        "documentId": { "__rl": true, "mode": "list", "value": "REPLACE_WITH_SHEET_ID" },
-        "sheetName": { "__rl": true, "mode": "list", "value": "Bookings" },
-        "filters": {
-          "conditions": [
-            { "keyName": "phone", "keyValue": "={{$json.body.phone}}" }
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1PPQ1odX2VgvW0WNBMZ0zuGseCERgpnv167MAjNLnXMA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "page1",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $json.body.phone }}"
+            }
           ]
-        }
+        },
+        "combineFilters": "OR",
+        "options": {}
       },
-      "id": "lookup_booking_cancel",
+      "id": "88bd19f4-3924-4da4-b94d-a1996eee8ec2",
       "name": "Lookup Booking (Cancel)",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [720, 420]
+      "position": [
+        0,
+        368
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "FxyM9wDdowuRmuq0",
+          "name": "Google Sheets account 2"
+        }
+      }
     },
     {
       "parameters": {
         "operation": "delete",
-        "calendar": { "__rl": true, "mode": "list", "value": "primary" },
-        "eventId": "={{$json.event_id}}"
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "primary"
+        },
+        "eventId": "={{$json.event_id}}",
+        "options": {}
       },
-      "id": "delete_calendar_event",
+      "id": "466d0ea7-8580-4dd8-a7be-0e32f632478b",
       "name": "Delete Calendar Event",
       "type": "n8n-nodes-base.googleCalendar",
       "typeVersion": 1.2,
-      "position": [920, 420]
+      "position": [
+        208,
+        368
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "iFxjFctuEVqwPCCl",
+          "name": "Google Calendar account"
+        }
+      }
     },
     {
       "parameters": {
+        "authentication": "serviceAccount",
         "operation": "update",
-        "documentId": { "__rl": true, "mode": "list", "value": "REPLACE_WITH_SHEET_ID" },
-        "sheetName": { "__rl": true, "mode": "list", "value": "Bookings" },
+        "documentId": {
+          "__rl": true,
+          "value": "1PPQ1odX2VgvW0WNBMZ0zuGseCERgpnv167MAjNLnXMA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "page1",
+          "mode": "name"
+        },
         "columns": {
           "mappingMode": "defineBelow",
-          "matchingColumns": ["phone"],
-          "value": { "status": "cancelled" }
-        }
+          "value": {
+            "phone": "={{$('Route by Action').first().json.body.phone}}",
+            "status": "cancelled",
+            "row_number": 0
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "datetime",
+              "displayName": "datetime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
       },
-      "id": "update_sheet_cancelled",
+      "id": "381606fa-ead3-45b4-8e67-c304eec96ddb",
       "name": "Update Sheet - Cancelled",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [1120, 420]
+      "position": [
+        400,
+        368
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "FxyM9wDdowuRmuq0",
+          "name": "Google Sheets account 2"
+        }
+      }
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"cancelled\" } }}"
+        "responseBody": "={{ { \"status\": \"cancelled\" } }}",
+        "options": {}
       },
-      "id": "respond_cancel",
+      "id": "7bf2fa0e-aa95-4452-ad10-ec2bdf854555",
       "name": "Respond - Cancel",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [1320, 420]
+      "position": [
+        608,
+        368
+      ]
     },
-
     {
       "parameters": {
-        "operation": "lookup",
-        "documentId": { "__rl": true, "mode": "list", "value": "REPLACE_WITH_SHEET_ID" },
-        "sheetName": { "__rl": true, "mode": "list", "value": "Bookings" },
-        "filters": {
-          "conditions": [
-            { "keyName": "phone", "keyValue": "={{$json.body.phone}}" }
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1PPQ1odX2VgvW0WNBMZ0zuGseCERgpnv167MAjNLnXMA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "page1",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $json.body.phone }}"
+            }
           ]
-        }
+        },
+        "combineFilters": "OR",
+        "options": {}
       },
-      "id": "lookup_booking_reschedule",
+      "id": "7677cf35-6c2d-44b7-a2ef-6c992dfd099b",
       "name": "Lookup Booking (Reschedule)",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [720, 600]
+      "position": [
+        0,
+        544
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "FxyM9wDdowuRmuq0",
+          "name": "Google Sheets account 2"
+        }
+      }
     },
     {
       "parameters": {
         "operation": "delete",
-        "calendar": { "__rl": true, "mode": "list", "value": "primary" },
-        "eventId": "={{$json.event_id}}"
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "primary"
+        },
+        "eventId": "={{$json.event_id}}",
+        "options": {}
       },
-      "id": "delete_old_event",
+      "id": "3309ac3a-695f-48c0-9af0-728805e2d5af",
       "name": "Delete Old Event",
       "type": "n8n-nodes-base.googleCalendar",
       "typeVersion": 1.2,
-      "position": [920, 600]
+      "position": [
+        208,
+        544
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "iFxjFctuEVqwPCCl",
+          "name": "Google Calendar account"
+        }
+      }
     },
     {
       "parameters": {
-        "operation": "create",
-        "calendar": { "__rl": true, "mode": "list", "value": "primary" },
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "primary"
+        },
         "start": "={{$('Route by Action').first().json.body.new_datetime}}",
         "end": "={{$('Route by Action').first().json.body.new_datetime_end}}",
         "additionalFields": {
-          "summary": "={{$('Route by Action').first().json.body.service}} \u2014 {{$('Route by Action').first().json.body.customer_name}} (rescheduled)"
+          "summary": "={{$('Route by Action').first().json.body.service}} — {{$('Route by Action').first().json.body.customer_name}} (rescheduled)"
         }
       },
-      "id": "create_new_event",
+      "id": "6cec2a99-9044-44e7-8b2f-a70845bc38b4",
       "name": "Create New Event",
       "type": "n8n-nodes-base.googleCalendar",
       "typeVersion": 1.2,
-      "position": [1120, 600]
+      "position": [
+        400,
+        544
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "iFxjFctuEVqwPCCl",
+          "name": "Google Calendar account"
+        }
+      }
     },
     {
       "parameters": {
+        "authentication": "serviceAccount",
         "operation": "update",
-        "documentId": { "__rl": true, "mode": "list", "value": "REPLACE_WITH_SHEET_ID" },
-        "sheetName": { "__rl": true, "mode": "list", "value": "Bookings" },
+        "documentId": {
+          "__rl": true,
+          "value": "1PPQ1odX2VgvW0WNBMZ0zuGseCERgpnv167MAjNLnXMA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "page1",
+          "mode": "name"
+        },
         "columns": {
           "mappingMode": "defineBelow",
-          "matchingColumns": ["phone"],
+          "matchingColumns": [
+            "phone"
+          ],
           "value": {
+            "phone": "={{$('Route by Action').first().json.body.phone}}",
             "datetime": "={{$('Route by Action').first().json.body.new_datetime}}",
             "event_id": "={{$json.id}}"
-          }
-        }
+          },
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
       },
-      "id": "update_sheet_rescheduled",
+      "id": "2092606d-7667-4633-b439-69f74a7c8354",
       "name": "Update Sheet - Rescheduled",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [1320, 600]
+      "position": [
+        608,
+        544
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "FxyM9wDdowuRmuq0",
+          "name": "Google Sheets account 2"
+        }
+      }
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"rescheduled\", \"new_datetime\": $('Route by Action').first().json.body.new_datetime } }}"
+        "responseBody": "={{ { \"status\": \"rescheduled\", \"new_datetime\": $('Route by Action').first().json.body.new_datetime } }}",
+        "options": {}
       },
-      "id": "respond_reschedule",
+      "id": "4fa44ea8-af5b-4663-a235-1d01f32b3c26",
       "name": "Respond - Reschedule",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [1520, 600]
+      "position": [
+        800,
+        544
+      ]
     },
-
     {
       "parameters": {
-        "jsCode": "// Simple static FAQ lookup \u2014 swap for a Google Sheets table or RAG step later\nconst faqs = {\n  hours: \"We're open Monday to Saturday, 10am to 6pm.\",\n  pricing: \"Prices start at 1500 for a basic service, varies by treatment.\",\n  services: \"We offer haircuts, facials, manicures, and skin treatments.\",\n  location: \"We're located in the city center, near the main market.\"\n};\n\nconst question = ($json.body.question || '').toLowerCase();\nlet answer = \"I'm not sure about that \u2014 let me have someone call you back.\";\n\nfor (const key of Object.keys(faqs)) {\n  if (question.includes(key)) {\n    answer = faqs[key];\n    break;\n  }\n}\n\nreturn [{ json: { answer } }];"
+        "jsCode": "// Simple static FAQ lookup — swap for a Google Sheets table or RAG step later\nconst faqs = {\n  hours: \"We're open Monday to Saturday, 10am to 6pm.\",\n  pricing: \"Prices start at 1500 for a basic service, varies by treatment.\",\n  services: \"We offer haircuts, facials, manicures, and skin treatments.\",\n  location: \"We're located in the city center, near the main market.\"\n};\n\nconst question = ($json.body.question || '').toLowerCase();\nlet answer = \"I'm not sure about that — let me have someone call you back.\";\n\nfor (const key of Object.keys(faqs)) {\n  if (question.includes(key)) {\n    answer = faqs[key];\n    break;\n  }\n}\n\nreturn [{ json: { answer } }];"
       },
-      "id": "faq_lookup",
+      "id": "10f20605-342d-4fde-86b4-609dd43bd964",
       "name": "FAQ Lookup",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [720, 780]
+      "position": [
+        0,
+        720
+      ]
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"answer\": $json.answer } }}"
+        "responseBody": "={{ { \"answer\": $json.answer } }}",
+        "options": {}
       },
-      "id": "respond_faq",
+      "id": "e80a27fb-648c-457c-a08c-7b463c2b3482",
       "name": "Respond - FAQ",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [920, 780]
+      "position": [
+        208,
+        720
+      ]
     },
-
     {
       "parameters": {
         "method": "POST",
@@ -375,102 +946,306 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Content-Type", "value": "application/json" }
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: \"llama-3.3-70b-versatile\", messages: [ { role: \"system\", content: \"Summarize this call transcript in 2-3 sentences: what the customer wanted, the outcome, and any follow-up needed.\" }, { role: \"user\", content: $json.body.transcript } ] }) }}"
+        "jsonBody": "={{ JSON.stringify({ model: \"llama-3.3-70b-versatile\", messages: [ { role: \"system\", content: \"Summarize this call transcript in 2-3 sentences: what the customer wanted, the outcome, and any follow-up needed.\" }, { role: \"user\", content: $json.body.transcript } ] }) }}",
+        "options": {}
       },
-      "id": "summarize_transcript",
+      "id": "6b46433d-24a3-43ff-a46a-bf84bdb96aec",
       "name": "Summarize Transcript (Groq)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [720, 960]
+      "position": [
+        0,
+        912
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "TZziUn7tAvEHQheq",
+          "name": "Header Auth account"
+        }
+      }
     },
     {
       "parameters": {
-        "sendTo": "REPLACE_WITH_OWNER_EMAIL",
-        "subject": "=Call summary \u2014 {{$('Route by Action').first().json.body.phone}}",
+        "sendTo": "hannanfaisal0507@gmail.com",
+        "subject": "=Call summary — {{$('Route by Action').first().json.body.phone}}",
         "message": "={{$json.choices[0].message.content}}\n\nFull transcript:\n{{$('Route by Action').first().json.body.transcript}}",
         "options": {}
       },
-      "id": "send_summary_email",
+      "id": "3ab844f1-c103-41c8-88bd-55e5859b1425",
       "name": "Send Summary Email",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
-      "position": [920, 960]
+      "position": [
+        208,
+        912
+      ],
+      "webhookId": "f4b8878c-5bdc-4f39-ac00-8481e5e6eab7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "OFz5cdXaB6JhKH7B",
+          "name": "Gmail account 3"
+        }
+      }
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"summary_sent\" } }}"
+        "responseBody": "={{ { \"status\": \"summary_sent\" } }}",
+        "options": {}
       },
-      "id": "respond_call_ended",
+      "id": "8bc9f2e9-f9ab-403d-92fa-0cd2f130e4b5",
       "name": "Respond - Call Ended",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [1120, 960]
+      "position": [
+        400,
+        912
+      ]
     }
   ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "body": {
+            "action": "call_ended",
+            "phone": "+923001111111",
+            "transcript": "Customer: Hi, I wanted to book a haircut for tomorrow afternoon.\nAgent: Sure, we have a slot at 3pm, does that work?\nCustomer: Yes that's perfect, my name is Ali.\nAgent: Great, you're booked for 3pm tomorrow. Anything else?\nCustomer: No that's all, thanks.\nAgent: You're welcome, see you tomorrow!"
+          }
+        }
+      }
+    ]
+  },
   "connections": {
     "Webhook": {
-      "main": [[{ "node": "Route by Action", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Route by Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Route by Action": {
       "main": [
-        [{ "node": "Get Calendar Events", "type": "main", "index": 0 }],
-        [{ "node": "Create Calendar Event", "type": "main", "index": 0 }],
-        [{ "node": "Lookup Booking (Cancel)", "type": "main", "index": 0 }],
-        [{ "node": "Lookup Booking (Reschedule)", "type": "main", "index": 0 }],
-        [{ "node": "FAQ Lookup", "type": "main", "index": 0 }],
-        [{ "node": "Summarize Transcript (Groq)", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Get Calendar Events",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Calendar Event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lookup Booking (Cancel)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lookup Booking (Reschedule)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FAQ Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Summarize Transcript (Groq)",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "Get Calendar Events": {
-      "main": [[{ "node": "Compute Free Slots", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Compute Free Slots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Compute Free Slots": {
-      "main": [[{ "node": "Respond - Availability", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Respond - Availability",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Create Calendar Event": {
-      "main": [[{ "node": "Log Booking to Sheet", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Log Booking to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Log Booking to Sheet": {
-      "main": [[{ "node": "Respond - Booking", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Respond - Booking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Lookup Booking (Cancel)": {
-      "main": [[{ "node": "Delete Calendar Event", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Delete Calendar Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Delete Calendar Event": {
-      "main": [[{ "node": "Update Sheet - Cancelled", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Update Sheet - Cancelled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Update Sheet - Cancelled": {
-      "main": [[{ "node": "Respond - Cancel", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Respond - Cancel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Lookup Booking (Reschedule)": {
-      "main": [[{ "node": "Delete Old Event", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Delete Old Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Delete Old Event": {
-      "main": [[{ "node": "Create New Event", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Create New Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Create New Event": {
-      "main": [[{ "node": "Update Sheet - Rescheduled", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Update Sheet - Rescheduled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Update Sheet - Rescheduled": {
-      "main": [[{ "node": "Respond - Reschedule", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Respond - Reschedule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "FAQ Lookup": {
-      "main": [[{ "node": "Respond - FAQ", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Respond - FAQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Summarize Transcript (Groq)": {
-      "main": [[{ "node": "Send Summary Email", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Send Summary Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Send Summary Email": {
-      "main": [[{ "node": "Respond - Call Ended", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Respond - Call Ended",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
-  "settings": { "executionOrder": "v1" },
-  "pinData": {}
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0fb5cc5f-3edd-4fe7-a026-5a985d11446f",
+  "meta": {
+    "instanceId": "1a40683457e603ad542c68c27986b0ff886ecf8cf9f5803c80b8830c6ee86d04"
+  },
+  "id": "veqmS7KkznkD9OUT",
+  "tags": []
 }
